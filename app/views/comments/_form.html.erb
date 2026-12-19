@@ -1,10 +1,10 @@
-<%= form_for @new_comment do |f| %>
+<%= form_with model: @new_comment, url: comments_path do |f| %>
   <%= f.hidden_field :commentable_id, value: @new_comment.commentable_id %>
   <%= f.hidden_field :commentable_type, value: @new_comment.commentable_type %>
-  <div class="field form-group">
-    <%= f.text_area :body, class: 'form-control' %>
+  <div class="field mb-3">
+    <%= f.text_area :body, class: "form-control", aria: { label: "Comment" } %>
   </div>
-  <div class="field form-group">
-    <%= submit_tag "Post comment", class: 'btn btn-primary' %>
+  <div class="field mb-3">
+    <%= f.submit "Post comment", class: "btn btn-primary" %>
   </div>
-<% end %>  
+<% end %>

@@ -2,8 +2,18 @@
   <%= f.input :first_name, placeholder: "First Name", required: true %>
   <%= f.input :last_name, placeholder: "Last Name", required: true %>
   <%= f.input :email, placeholder: "email@email.com", required: true %>
-  <%= f.input :password, placeholder: "Password", required: true %>
-  <%= f.input :password_confirmation, placeholder: "Confirm Password", required: true %>
+  <% if @user.new_record? %>
+    <%= f.input :password, placeholder: "Password", required: true %>
+    <%= f.input :password_confirmation, placeholder: "Confirm Password", required: true %>
+  <% else %>
+    <%= f.input :password, label: "New password", placeholder: "New Password", required: false,
+                hint: "Leave blank to keep your current password." %>
+    <%= f.input :password_confirmation, label: "Confirm new password", placeholder: "Confirm New Password", required: false %>
+  <% end %>
   <%= f.input :avatar, placeholder: "www.domain.com/image.jpg" %>
+  <% if @user.persisted? %>
+    <%= f.input :current_password, as: :password, required: false, input_html: { value: nil, autocomplete: "current-password" },
+                hint: "Required only when changing your email or password." %>
+  <% end %>
   <%= f.button :submit %>
 <% end %>

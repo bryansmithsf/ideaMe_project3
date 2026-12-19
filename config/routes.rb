@@ -1,4 +1,6 @@
 Rails.application.routes.draw do
+  # Health check for load balancers and uptime monitors: 200 if the app boots.
+  get "up", to: "rails/health#show", as: :rails_health_check
 
   #home route
   root to: "ideas#index"
@@ -14,7 +16,7 @@ Rails.application.routes.draw do
 
   #Sessions
   get "/login", to: "sessions#new"
-  get "/logout", to: "sessions#destroy"
+  delete "/logout", to: "sessions#destroy"
   post "/sessions", to: "sessions#create"
 
   #Idea routes

@@ -1,26 +1,26 @@
 <% comments.each do |comment| %>
   <div class="comments-show">
-    <div class="comment">
+    <div class="comment" data-controller="reply">
       <p><%= comment.body %><br></p>
       <h6>
         Submitted <%= time_ago_in_words(comment.created_at) %> ago
         by <%= comment.user.first_name %>
       </h6>
-      <div class="comment-nav"><a href="#" class="comment-reply">reply</a></div>
-      <div class="reply-form">
-        <%= form_for @new_comment do |f| %>
+      <div class="comment-nav"><a href="#" class="comment-reply" data-action="reply#toggle">reply</a></div>
+      <div class="reply-form d-none" data-reply-target="form">
+        <%= form_with model: @new_comment, url: comments_path do |f| %>
           <%= f.hidden_field :commentable_id, value: @new_comment.commentable_id %>
           <%= f.hidden_field :commentable_type, value: @new_comment.commentable_type %>
           <%= f.hidden_field :comment_id, value: comment.id %>
-          <div class="field form-group">
-            <%= f.text_area :body, class: 'form-control' %>
+          <div class="field mb-3">
+            <%= f.text_area :body, class: "form-control", aria: { label: "Reply" } %>
           </div>
-          <div class="field form-group">
-            <%= submit_tag "Post Reply", class: 'btn btn-primary' %>
+          <div class="field mb-3">
+            <%= f.submit "Post Reply", class: "btn btn-primary" %>
           </div>
         <% end %>
       </div>
     </div>
-    <%= render partial: "comments/reply", locals: {comments: comment.children} %>
+    <%= render partial: "comments/reply", locals: { comments: comment.children } %>
   </div>
 <% end %>

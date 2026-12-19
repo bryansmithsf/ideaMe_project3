@@ -1,0 +1,17 @@
+<div class="card idea-panel">
+  <div class="card-body">
+    <h4><%= link_to idea.idea, idea, class: "idea-text" %></h4>
+    <% if current_user %>
+      <%= render "ideas/vote_links", idea: idea %>
+    <% else %>
+      <p><%= link_to "Login", login_path %> to vote on an idea!</p>
+    <% end %>
+  </div>
+  <div class="card-footer">
+    <%= share_links(idea) %>
+    <h6>
+      Submitted <%= time_ago_in_words(idea.created_at) %> ago
+      by <%= link_to idea.user.first_name, user_path(idea.user) %>
+    </h6>
+  </div>
+</div>

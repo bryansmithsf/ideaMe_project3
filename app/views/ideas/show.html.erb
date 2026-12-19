@@ -1,35 +1,33 @@
 <div class="container">
   <div class="row pad-top">
-    <div class="col-centered col-md-6 col-sm-6 col-xs-10">
-      <div class="panel panel-default">
-        <div class="panel-body">
+    <div class="col-centered col-md-6 col-sm-6 col-10">
+      <div class="card">
+        <div class="card-body">
           <p class="card-text"><%= @idea.idea %></p>
-          <%= link_to like_idea_path(@idea), method: :put, class: "glyphicon glyphicon-thumbs-up" do %>
-            Upvote
-            <%= @idea.get_upvotes.size %>
-          <% end %>
-          <%= link_to dislike_idea_path(@idea), method: :put, class: "glyphicon glyphicon-thumbs-down" do %>
-            Downvote
-            <%= @idea.get_downvotes.size %>
-          <% end %>
+          <%= render "ideas/vote_links", idea: @idea %>
           <% if current_user == @idea.user %>
-          <div class="pencil-trash">
-            <%= link_to '', edit_idea_path, class:"glyphicon glyphicon-pencil"%>
-            <%= link_to '', delete_idea_path, data: {:confirm => 'Are you sure you want to delete this amazing idea?'}, :method => :delete, class:"glyphicon glyphicon-trash"%>
-          </div>
+            <div class="pencil-trash">
+              <%= link_to edit_idea_path(@idea), title: "Edit", aria: { label: "Edit idea" } do %>
+                <i class="bi bi-pencil"></i>
+              <% end %>
+              <%= link_to delete_idea_path(@idea), title: "Delete", aria: { label: "Delete idea" },
+                    data: { turbo_method: :delete, turbo_confirm: "Are you sure you want to delete this amazing idea?" } do %>
+                <i class="bi bi-trash"></i>
+              <% end %>
+            </div>
           <% end %>
         </div>
-        <div class="panel-footer">
+        <div class="card-footer">
+          <%= share_links(@idea) %>
           <h6>
             Submitted <%= time_ago_in_words(@idea.created_at) %> ago
             by <%= link_to @idea.user.first_name, user_path(@idea.user) %>
           </h6>
-          <%= social_share_button_tag(@idea.idea, :popup => "true") %>
         </div>
       </div>
-      <div class="panel panel-default">
-        <div class="panel-body">
-          <%= render partial: "comments/template", locals: {commentable: @idea, new_comment: @comment} %>
+      <div class="card">
+        <div class="card-body">
+          <%= render partial: "comments/template", locals: { commentable: @idea } %>
         </div>
       </div>
     </div>

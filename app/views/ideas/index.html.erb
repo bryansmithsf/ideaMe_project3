@@ -5,56 +5,45 @@
         <p>Hey, <%= current_user.first_name %></p>
         <h1 class="display-3">Welcome back!</h1>
         <br>
-        <p>Just browse all the ideas other people have submitted. Don't forget vote on them or share them if you think they're awesome!</p>
+        <p>Just browse all the ideas other people have submitted. Don't forget to vote on them or share them if you think they're awesome!</p>
       <% else %>
         <p>Welcome!</p>
         <h1 class="display-3">Needing some inspiration?</h1>
         <br>
-        <p>Checkout the best new way to share ideas and be inspired by others! Scroll down to checkout some of the amazing ideas that have already submitted.</p>
+        <p>Checkout the best new way to share ideas and be inspired by others! Scroll down to checkout some of the amazing ideas that have already been submitted.</p>
       <% end %>
       <br>
-      <p></p>
-      <p class="lead">
+      <div class="lead">
         <% if current_user %>
-          <%= button_to "Submit Idea!", new_idea_path, :method => "get", class: "btn btn-lg btn-success" %>
+          <%= button_to "Submit Idea!", new_idea_path, method: :get, class: "btn btn-lg btn-success" %>
         <% else %>
-          <%= button_to "Sign Up!", new_user_path, :method => "get", class: "btn btn-lg btn-primary" %>
+          <%= button_to "Sign Up!", new_user_path, method: :get, class: "btn btn-lg btn-primary" %>
           <p> or <%= link_to "Login", login_path %> if you've been here before.</p>
         <% end %>
-      </p>
+      </div>
     </div>
   </div>
 
   <hr>
 
   <div class="row">
-    <div class="col-centered col-md-6 col-sm-6 col-xs-10 pad-top">
+    <div class="col-centered col-md-6 col-sm-6 col-10 pad-top">
       <!-- begin idea panel -->
-      <% @ideas.each do |idea| %>
-      <div class="panel panel-default idea-panel">
-        <div class="panel-body">
-          <h4><%= link_to idea.idea, idea, class:"idea-text" %></h4>
-            <% if current_user %>
-              <%= link_to like_idea_path(idea), method: :put, class: "glyphicon glyphicon-thumbs-up" do %>
-                Upvote
-                <%= idea.get_upvotes.size %>
-              <% end %>
-              <%= link_to dislike_idea_path(idea), method: :put, class: "glyphicon glyphicon-thumbs-down" do %>
-                Downvote
-                <%= idea.get_downvotes.size %>
-              <% end %>
-            <% else %>
-              <p><%= link_to "Login", login_path %> to vote on an idea!</p>
-            <% end %>
-        </div>
-        <div class="panel-footer">
-          <h6>
-            Submitted <%= time_ago_in_words(idea.created_at) %> ago
-            by <%= link_to idea.user.first_name, user_path(idea.user) %>
-          </h6>
-          <%= social_share_button_tag(idea.idea, :popup => "true") %>
-        </div>
-      </div>
+      <%= render partial: "ideas/idea", collection: @ideas %>
+      <% if @ideas.empty? %>
+        <div class="card"><div class="card-body"><h4>No ideas yet. Be the first to share one!</h4></div></div>
+      <% end %>
+      <% if @previous_page || @next_page %>
+        <nav aria-label="More ideas" class="d-flex justify-content-between mb-5">
+          <% if @previous_page %>
+            <%= link_to "« Newer ideas", ideas_path(page: (@previous_page if @previous_page > 1)), class: "btn btn-light border" %>
+          <% else %>
+            <span></span>
+          <% end %>
+          <% if @next_page %>
+            <%= link_to "Older ideas »", ideas_path(page: @next_page), class: "btn btn-light border" %>
+          <% end %>
+        </nav>
       <% end %>
       <!-- end idea panel -->
     </div>

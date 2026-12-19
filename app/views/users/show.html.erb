@@ -1,11 +1,11 @@
 <div class="container">
   <div class="row">
-    <div class="col-md-4 col-sm-6 col-xs-10 profile">
-      <div class="panel panel-default">
-        <div class="panel-heading">
-          <%= image_tag @user.avatar, class:"img-responsive img-thumbnail img-centered" %>
+    <div class="col-md-4 col-sm-6 col-10 profile">
+      <div class="card">
+        <div class="card-header">
+          <%= image_tag @user.avatar_image, class: "img-fluid img-thumbnail img-centered", alt: "#{@user.first_name}'s avatar" %>
         </div>
-        <div class="panel-body">
+        <div class="card-body">
           <% if current_user == @user %>
             <div class="card-block">
               <h4 class="card-title">Welcome, <%= @user.first_name %></h4>
@@ -17,9 +17,10 @@
               <li class="list-group-item">Email: <%= @user.email %></li>
             </ul>
             <div class="card-block">
-              <div class="inner"><%= button_to "New Idea", new_idea_path(@user), :method => 'get', class: "btn btn-small btn-primary" %></div>
-              <div class="inner"><%= button_to "Edit Profile", user_edit_path(@user), :method => 'get', class: "btn btn-small btn-success" %></div>
-              <div class="inner"><%= button_to "Delete Profile", destroy_user_path(@user),data: {:confirm=>'Are you sure you want to delete your profile? All of your wonderful ideas will also be deleted. Think about it beacsue this cannot be undone.'}, :method => 'delete', class: "btn btn-small btn-danger" %></div>
+              <div class="inner"><%= button_to "New Idea", new_idea_path, method: :get, class: "btn btn-sm btn-primary" %></div>
+              <div class="inner"><%= button_to "Edit Profile", user_edit_path(@user), method: :get, class: "btn btn-sm btn-success" %></div>
+              <div class="inner"><%= button_to "Delete Profile", destroy_user_path(@user), method: :delete, class: "btn btn-sm btn-danger",
+                    form: { data: { turbo_confirm: "Are you sure you want to delete your profile? All of your wonderful ideas will also be deleted. Think about it because this cannot be undone." } } %></div>
             </div>
           <% else %>
             <div class="card-block">
@@ -30,45 +31,21 @@
         </div>
       </div>
     </div>
-    <div class="col-md-offset-1 col-md-6 col-sm-6 col-xs-10 profile">
-      <% if @user.ideas.empty? %>
-        <div class="panel panel-default">
-          <div class="panel-body">
+    <div class="offset-md-1 col-md-6 col-sm-6 col-10 profile">
+      <% if @ideas.empty? %>
+        <div class="card">
+          <div class="card-body">
             <h4>Looks like you haven't submitted any ideas yet. Once you do they will appear here.</h4>
           </div>
-          <div class="panel-footer">
+          <div class="card-footer">
             <h6><%= link_to "Click here to get started", new_idea_path %></h6>
           </div>
         </div>
       <% else %>
         <!-- begin idea panel -->
-        <% @user.ideas.each do |idea| %>
-        <div class="panel panel-default idea-panel">
-          <div class="panel-body">
-            <h4><%= link_to idea.idea, idea, class:"idea-text" %></h4>
-              <% if current_user %>
-                <%= link_to like_idea_path(idea), method: :put, class: "glyphicon glyphicon-thumbs-up" do %>
-                  Upvote
-                  <%= idea.get_upvotes.size %>
-                <% end %>
-                <%= link_to dislike_idea_path(idea), method: :put, class: "glyphicon glyphicon-thumbs-down" do %>
-                  Downvote
-                  <%= idea.get_downvotes.size %>
-                <% end %>
-              <% else %>
-                <p><%= link_to "Login", login_path %> to vote on an idea!</p>
-              <% end %>
-          </div>
-          <div class="panel-footer">
-            <h6>
-              Submitted <%= time_ago_in_words(idea.created_at) %> ago
-              by <%= link_to idea.user.first_name, user_path(idea.user) %>
-            </h6>
-            <%= social_share_button_tag(idea.idea, :popup => "true") %>
-          </div>
-        </div>
-        <% end %>
+        <%= render partial: "ideas/idea", collection: @ideas %>
         <!-- end idea panel -->
       <% end %>
     </div>
   </div>
+</div>

@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang='en'>
+<html lang="en">
   <head>
-    <title>ideaMe</title>
-    <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true %>
-    <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
-    <%= javascript_include_tag 'https://js.stripe.com/v2/' %>
+    <title><%= content_for(:title) || "ideaMe" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
     <%= csrf_meta_tags %>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+
+    <link rel="icon" href="/favicon.ico">
     <!-- Google Fonts -->
-    <link href='https://fonts.googleapis.com/css?family=Lobster' rel='stylesheet' type='text/css'>
-    <script src="https://oss.maxcdn.com/html5shiv/3.7.2/html5shiv.min.js"></script>
-    <script src="https://oss.maxcdn.com/respond/1.4.2/respond.min.js"></script>
+    <link href="https://fonts.googleapis.com/css?family=Lobster" rel="stylesheet" type="text/css">
+
+    <%= stylesheet_link_tag "bootstrap.min", "bootstrap-icons.min", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
   </head>
   <body>
 
@@ -20,9 +23,9 @@
     <!-- Flash Message -->
     <div class="container pad-top">
       <% flash.each do |type, message| %>
-        <div class="alert <%= alert_class_for(type) %> alert-dismissible fade in">
-          <button type="button" class="close" data-dismiss="alert"><span aria-hidden="true">&times;</span><span class="sr-only">Close</span></button>
+        <div class="alert <%= alert_class_for(type) %> alert-dismissible fade show" role="alert">
           <%= message %>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
         </div>
       <% end %>
     </div>
