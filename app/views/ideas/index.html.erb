@@ -5,12 +5,12 @@
         <p>Hey, <%= current_user.first_name %></p>
         <h1 class="display-3">Welcome back!</h1>
         <br>
-        <p>Just browse all the ideas other people have submitted. Don't forget vote on them or share them if you think they're awesome!</p>
+        <p>Just browse all the ideas other people have submitted. Don't forget to vote on them or share them if you think they're awesome!</p>
       <% else %>
         <p>Welcome!</p>
         <h1 class="display-3">Needing some inspiration?</h1>
         <br>
-        <p>Checkout the best new way to share ideas and be inspired by others! Scroll down to checkout some of the amazing ideas that have already submitted.</p>
+        <p>Checkout the best new way to share ideas and be inspired by others! Scroll down to checkout some of the amazing ideas that have already been submitted.</p>
       <% end %>
       <br>
       <div class="lead">
@@ -30,6 +30,21 @@
     <div class="col-centered col-md-6 col-sm-6 col-10 pad-top">
       <!-- begin idea panel -->
       <%= render partial: "ideas/idea", collection: @ideas %>
+      <% if @ideas.empty? %>
+        <div class="card"><div class="card-body"><h4>No ideas yet. Be the first to share one!</h4></div></div>
+      <% end %>
+      <% if @previous_page || @next_page %>
+        <nav aria-label="More ideas" class="d-flex justify-content-between mb-5">
+          <% if @previous_page %>
+            <%= link_to "« Newer ideas", ideas_path(page: (@previous_page if @previous_page > 1)), class: "btn btn-light border" %>
+          <% else %>
+            <span></span>
+          <% end %>
+          <% if @next_page %>
+            <%= link_to "Older ideas »", ideas_path(page: @next_page), class: "btn btn-light border" %>
+          <% end %>
+        </nav>
+      <% end %>
       <!-- end idea panel -->
     </div>
   </div>

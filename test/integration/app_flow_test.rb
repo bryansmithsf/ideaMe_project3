@@ -122,7 +122,7 @@ class AppFlowTest < ActionDispatch::IntegrationTest
     get user_path(@other)
     assert_select "li", { text: "Email: alan@example.com", count: 0 }
 
-    get logout_path
+    delete logout_path
     assert_redirected_to root_path
     follow_redirect!
     assert_select "a", "Log In"
@@ -134,5 +134,113 @@ class AppFlowTest < ActionDispatch::IntegrationTest
       delete destroy_user_path(@user)
     end
     assert_redirected_to root_path
+  end
+
+  test "links to missing ideas and users go home instead of crashing" do
+    log_in(@user)
+    [ idea_path(0), edit_idea_path(0), user_path(0), user_edit_path(0) ].each do |path|
+      get path
+      assert_redirected_to root_path, "expected #{path} to redirect home"
+    end
+    delete delete_idea_path(0)
+    assert_redirected_to root_path
+    follow_redirect!
+    assert_select ".alert-danger", /couldn't find/
+  end
+
+  test "visitors are sent to login for owner-only idea actions" do
+    get edit_idea_path(@idea)
+    assert_redirected_to login_path
+    assert_no_difference "Idea.count" do
+      delete delete_idea_path(@idea)
+    end
+    assert_redirected_to login_path
+  end
+
+  test "logging out requires DELETE so other sites cannot log users out" do
+    log_in(@user)
+    get "/logout"
+    assert_response :not_found
+    get user_path(@user)
+    assert_select "h4", "Welcome, Ada"
+  end
+
+  test "logging in starts a fresh session" do
+    get root_path
+    old_session_id = session.id
+    log_in(@user)
+    assert_not_equal old_session_id, session.id
+  end
+
+  test "profile can be edited without re-entering the password" do
+    log_in(@user)
+    get user_edit_path(@user)
+    assert_response :success
+    assert_select "input[name='user[password]'][required]", 0
+
+    patch user_path(@user), params: { user: { first_name: "Augusta", last_name: "Lovelace", email: @user.email,
+                                              password: "", password_confirmation: "", avatar: "" } }
+    assert_redirected_to user_path(@user)
+    @user.reload
+    assert_equal "Augusta", @user.first_name
+    assert @user.authenticate("secret123"), "password should be unchanged"
+  end
+
+  test "changing email or password requires the current password" do
+    log_in(@user)
+
+    patch user_path(@user), params: { user: { email: "new@example.com" } }
+    assert_redirected_to user_edit_path(@user)
+    assert_equal "ada@example.com", @user.reload.email
+
+    patch user_path(@user), params: { user: { password: "newsecret1", password_confirmation: "newsecret1",
+                                              current_password: "wrong" } }
+    assert_redirected_to user_edit_path(@user)
+    assert @user.reload.authenticate("secret123")
+
+    patch user_path(@user), params: { user: { email: "new@example.com", password: "newsecret1",
+                                              password_confirmation: "newsecret1", current_password: "secret123" } }
+    assert_redirected_to user_path(@user)
+    @user.reload
+    assert_equal "new@example.com", @user.email
+    assert @user.authenticate("newsecret1")
+  end
+
+  test "new passwords must be at least 6 characters" do
+    log_in(@user)
+    patch user_path(@user), params: { user: { password: "abc", password_confirmation: "abc", current_password: "secret123" } }
+    assert_redirected_to user_edit_path(@user)
+    assert @user.reload.authenticate("secret123")
+  end
+
+  test "deleting your profile logs you out" do
+    log_in(@user)
+    delete destroy_user_path(@user)
+    assert_nil session[:user_id]
+  end
+
+  test "ideas are listed newest first, ten per page" do
+    Idea.delete_all
+    ideas = 12.times.map do |n|
+      @user.ideas.create!(idea: "Numbered idea #{n.to_s.rjust(2, '0')} for paging", created_at: n.hours.ago)
+    end
+
+    get root_path
+    assert_select ".idea-panel", 10
+    assert_select ".idea-panel h4", ideas.first.idea
+    assert_select "a[href=?]", ideas_path(page: 2), "Older ideas »"
+
+    get ideas_path(page: 2)
+    assert_select ".idea-panel", 2
+    assert_select ".idea-panel h4", ideas.last.idea
+    assert_select "a", "« Newer ideas"
+  end
+
+  test "vote counts come from the cached columns" do
+    log_in(@other)
+    put like_idea_path(@idea)
+    assert_equal 1, @idea.reload.cached_votes_up
+    get root_path
+    assert_select "a.vote-link", /Upvote\s+1/
   end
 end

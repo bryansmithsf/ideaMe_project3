@@ -20,7 +20,7 @@
               <div class="inner"><%= button_to "New Idea", new_idea_path, method: :get, class: "btn btn-sm btn-primary" %></div>
               <div class="inner"><%= button_to "Edit Profile", user_edit_path(@user), method: :get, class: "btn btn-sm btn-success" %></div>
               <div class="inner"><%= button_to "Delete Profile", destroy_user_path(@user), method: :delete, class: "btn btn-sm btn-danger",
-                    form: { data: { turbo_confirm: "Are you sure you want to delete your profile? All of your wonderful ideas will also be deleted. Think about it beacsue this cannot be undone." } } %></div>
+                    form: { data: { turbo_confirm: "Are you sure you want to delete your profile? All of your wonderful ideas will also be deleted. Think about it because this cannot be undone." } } %></div>
             </div>
           <% else %>
             <div class="card-block">
@@ -32,7 +32,7 @@
       </div>
     </div>
     <div class="offset-md-1 col-md-6 col-sm-6 col-10 profile">
-      <% if @user.ideas.empty? %>
+      <% if @ideas.empty? %>
         <div class="card">
           <div class="card-body">
             <h4>Looks like you haven't submitted any ideas yet. Once you do they will appear here.</h4>
@@ -43,7 +43,7 @@
         </div>
       <% else %>
         <!-- begin idea panel -->
-        <%= render partial: "ideas/idea", collection: @user.ideas %>
+        <%= render partial: "ideas/idea", collection: @ideas %>
         <!-- end idea panel -->
       <% end %>
     </div>

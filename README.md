@@ -7,7 +7,7 @@
 ### Inspiration
 When I was tasked with coming up for an idea for my final WDI project I could not think of anything! Rather than letting my lack of an idea stop me I decided to turn my lack of an idea into my idea! I created a website where people can come and share ideas they have with the world to inspire others. Keep on scrolling to learn more about the app and what it does.
 
-![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/main.png)
+![ideaMe screenshot](docs/screenshots/main.jpg)
 
 ### Technologies
 - Ruby 4.0 / Ruby on Rails 8.1
@@ -15,7 +15,7 @@ When I was tasked with coming up for an idea for my final WDI project I could no
 - Bootstrap 5.3 and Bootstrap Icons
 - PostgreSQL database
 
-![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/idea-index.png)
+![ideaMe screenshot](docs/screenshots/idea-index.jpg)
 
 ### Setup
 Requirements: Ruby 4.0.10 (see `.ruby-version`) and PostgreSQL.
@@ -28,21 +28,21 @@ Requirements: Ruby 4.0.10 (see `.ruby-version`) and PostgreSQL.
 
 In production, set `SECRET_KEY_BASE` and `DATABASE_URL` in the environment.
 
-![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/signup.png)
+![ideaMe screenshot](docs/screenshots/signup.jpg)
 
 ### Additional Gems
 - gem 'simple_form'
 - gem 'acts_as_votable'
 - gem 'acts_as_commentable_with_threading'
 
-![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/idea-show.png)
+![ideaMe screenshot](docs/screenshots/idea-show.jpg)
 
 #### User Story
 - User starts on splash page with jumbotron asking if they are looking for inspiration, user attention brought to login/signup
 
 - If user is logged in the button becomes a create idea button
 
-- Navbar allows quick access to the users profile, exploring posted ides or logging in/out
+- Navbar allows quick access to the users profile, exploring posted ideas or logging in/out
 
 - As the user scrolls down the page they will see all of the ideas submitted to the site.
 
@@ -54,9 +54,9 @@ In production, set `SECRET_KEY_BASE` and `DATABASE_URL` in the environment.
 
 - Graceful fail on all validations, to guide user.
 
-![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/login.png)
+![ideaMe screenshot](docs/screenshots/login.jpg)
 
-![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/profile.png)
+![ideaMe screenshot](docs/screenshots/profile.jpg)
 
 #### Relationship Model
-![alt tag](https://raw.githubusercontent.com/Smicl11/ideaMe_project3/master/erd.png)
+![Entity relationship diagram](erd.png)
