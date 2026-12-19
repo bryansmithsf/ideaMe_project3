@@ -10,11 +10,8 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.create(user_params)
-    #If a user doesn't specify an avatar a default one will be automatically provided.
-    if @user.avatar == ""
-      @user.avatar = "/assets/placeholder.jpg"
-    end
+    # Users without an avatar get the default image (see User#avatar_image).
+    @user = User.new(user_params)
 
     if @user.save
       flash[:success] = "Welcome to ideaMe! Get ready to share your amazing ideas!"
@@ -37,7 +34,7 @@ class UsersController < ApplicationController
       render :edit
     else
       flash[:error] = "You are not authorized to preform this function."
-      redirect_to :back
+      redirect_back fallback_location: root_path
     end
   end
 
@@ -49,11 +46,11 @@ class UsersController < ApplicationController
         redirect_to @user
       else
         flash[:error] = @user.errors.full_messages.join(", ")
-        redirect_to :back
+        redirect_back fallback_location: user_edit_path(@user), status: :see_other
       end
     else
       flash[:error] = "You are not authorized to preform this function."
-      redirect_to :back
+      redirect_back fallback_location: root_path, status: :see_other
     end
   end
 
@@ -62,10 +59,10 @@ class UsersController < ApplicationController
     if current_user == @user
       @user.destroy
       flash[:error] = "Your profile and all of your ideas have been deleted"
-      redirect_to root_path
+      redirect_to root_path, status: :see_other
     else
       flash[:error] = "You are not authorized to preform this function."
-      redirect :back
+      redirect_back fallback_location: root_path, status: :see_other
     end
   end
 

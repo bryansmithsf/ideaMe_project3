@@ -1,7 +1,15 @@
 class ApplicationController < ActionController::Base
   # Prevent CSRF attacks by raising an exception.
-  # For APIs, you may want to use :null_session instead.
   protect_from_forgery with: :exception
 
   include SessionsHelper
+
+  private
+
+  def require_login
+    return if current_user
+
+    flash[:error] = "Please login first."
+    redirect_to login_path, status: :see_other
+  end
 end

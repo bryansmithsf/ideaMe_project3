@@ -10,28 +10,30 @@ When I was tasked with coming up for an idea for my final WDI project I could no
 ![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/main.png)
 
 ### Technologies
-- Ruby on Rails
-- Bootstrap
-- PostgresSQL database
-- Sass
+- Ruby 4.0 / Ruby on Rails 8.1
+- Hotwire (Turbo + Stimulus) with import maps and the Propshaft asset pipeline
+- Bootstrap 5.3 and Bootstrap Icons
+- PostgreSQL database
 
 ![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/idea-index.png)
 
 ### Setup
-- Simply clone or download this repo
-- Run 'bundle install'
-- Run 'rake db:create'
-- Run 'rake db:migrate'
-- Start your rails server then visit your localhost and enjoy!
+Requirements: Ruby 4.0.10 (see `.ruby-version`) and PostgreSQL.
+
+- Clone or download this repo
+- Run `bin/setup` (installs gems, creates and migrates the database, then starts the server)
+  - or step by step: `bundle install`, `bin/rails db:prepare`, `bin/dev`
+- Visit http://localhost:3000 and enjoy!
+- Run the test suite with `bin/rails test`
+
+In production, set `SECRET_KEY_BASE` and `DATABASE_URL` in the environment.
 
 ![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/signup.png)
 
 ### Additional Gems
 - gem 'simple_form'
-- gem 'bootstrap-sass', '~> 3.3.6'
-- gem 'acts_as_votable', '~> 0.10.0'
+- gem 'acts_as_votable'
 - gem 'acts_as_commentable_with_threading'
-- gem 'social-share-button'
 
 ![alt tag](https://github.com/Smicl11/ideaMe_project3/blob/master/idea-show.png)
 

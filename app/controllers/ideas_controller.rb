@@ -1,4 +1,5 @@
 class IdeasController < ApplicationController
+  before_action :require_login, only: [ :upvote, :downvote ]
 
   def index
     @ideas = Idea.all
@@ -76,23 +77,23 @@ class IdeasController < ApplicationController
     @user = User.find_by_id(params[:id])
     if current_user == @idea.user
       @idea.destroy
-      redirect_to ideas_path
+      redirect_to ideas_path, status: :see_other
     else
       flash[:error] = "You are not authorized to delete this idea!"
-      redirect_to idea_path(@idea)
+      redirect_to idea_path(@idea), status: :see_other
     end
   end
 
   def upvote
     @idea = Idea.find(params[:id])
     @idea.upvote_by current_user
-    redirect_to :back
+    redirect_back fallback_location: idea_path(@idea), status: :see_other
   end
 
   def downvote
     @idea = Idea.find(params[:id])
     @idea.downvote_by current_user
-    redirect_to :back
+    redirect_back fallback_location: idea_path(@idea), status: :see_other
   end
 
   private
